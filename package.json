@@ -1,0 +1,30 @@
+{
+  "name": "ct-demo-mode",
+  "version": "1.0.0",
+  "description": "在 Codex 侧栏隐藏真实项目、聊天和账户身份，并用合成演示数据替代。",
+  "keywords": [
+    "codex-tweaks-package",
+    "codex-tweaks-layout",
+    "codex-tweaks-workflow",
+    "codex-tweaks-privacy"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codex-tweaks/codex-tweaks-demo-mode.git"
+  },
+  "homepage": "https://github.com/codex-tweaks/codex-tweaks-demo-mode",
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "dependencies": {},
+  "codexTweaks": {
+    "apiVersion": 3,
+    "entrypoints": {
+      "renderer": "src/index.js"
+    },
+    "priority": 1000,
+    "packageDependencies": {}
+  }
+}
