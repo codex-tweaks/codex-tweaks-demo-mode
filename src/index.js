@@ -96,9 +96,7 @@ function isUnifiedSidebarFiber(fiber) {
     "catalogPageScope" in props &&
     "catalogSourcesReady" in props &&
     "codexFeaturesAllowed" in props &&
-    "sidebarMode" in props &&
-    "workCloudSidebarContentVisible" in props &&
-    "workLocalSidebarContentVisible" in props
+    "sidebarMode" in props
   );
 }
 
@@ -111,13 +109,24 @@ function findUnifiedSidebarFiber(fiber) {
   return null;
 }
 
+function isSidebarListStateObject(value) {
+  return (
+    value != null &&
+    typeof value === "object" &&
+    typeof value.get === "function" &&
+    typeof value.setLists === "function" &&
+    value.readable != null
+  );
+}
+
 function findRefreshHook(fiber) {
   for (const candidate of getFiberPair(fiber)) {
     let hook = candidate.memoizedState;
     while (hook) {
       if (
-        hook.memoizedState instanceof Map &&
-        typeof hook.queue?.dispatch === "function"
+        typeof hook.queue?.dispatch === "function" &&
+        (hook.memoizedState instanceof Map ||
+          isSidebarListStateObject(hook.memoizedState))
       ) {
         return hook;
       }
@@ -131,7 +140,11 @@ function refreshSidebar(fiber) {
   const hook = findRefreshHook(fiber);
   if (!hook) return false;
   try {
-    hook.queue.dispatch(new Map(hook.memoizedState));
+    const nextState =
+      hook.memoizedState instanceof Map
+        ? new Map(hook.memoizedState)
+        : { ...hook.memoizedState };
+    hook.queue.dispatch(nextState);
     return true;
   } catch (error) {
     console.warn(
